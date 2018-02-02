@@ -8,8 +8,6 @@
 **Jiminal是一个基于socket的通讯协议，也是一个java开源框架。**  
 > Jimianl的名字起源于单词Terminal，意为终端。  
   
-  
-
 * # 你能用它做的事情  
 1. 设计基于Jiminal的通讯报文，以下简称为“包”。  
 2. 调用内置的api构造客户端（服务端）进行socket通信。
