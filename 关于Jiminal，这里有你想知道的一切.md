@@ -23,11 +23,11 @@ OK，故事到此结束，虽然这听上去是一个悲伤的故事，但你无
 **分析：**   
 在这个故事里，有两个动作：  
 1. 小杨下订单  
-2. 蛋糕店老板儿子取消订单 
+2. 蛋糕店老板儿子通知小杨，订单因为某些原因被取消了 
  
 **翻译一下就变成了：**
 1. 小杨发送了订单包OrderPackage
-2. 蛋糕店老板儿子发送了一个取消订单包CancelPackage  
+2. 蛋糕店老板儿子发送了一个通知包给小杨MessagePackage  
 > **Jiminal规矩：包的类名必须以"Package"结尾**  
   
 
@@ -131,7 +131,7 @@ public class OrderPackage extends BasePackage{
 	@Parse({68,4})
 	private DateTime cookTime;
 	
-	//忽略getters、setters 和 构造方法...//
+	//忽略getters、setters 和 构造方法...
 }
 
 /**
@@ -225,3 +225,37 @@ if(reply.isSucceed()){
 ```  
 心细的你也许早已发现，此处多了一个类 —— **OrderReplyPackage**,这个类是OrderPackage的对应的回复包类，该类的成员变量不再赘述，简单地理解为只有一个结果，即是否下单成功。  
 > **Jiminal规矩：发送包与回复包必须同时定义，若发送包类名为XXXPackage，则回复包类名必须为XXXReplyPackage**  
+
+***
+
+* # 不好意思，您要的蛋糕我们做不了了  
+>&emsp;&emsp;世事难料，虽然下单成功了，但是不一定能真的把蛋糕做出来，中间还会遇到各种事故。蛋糕店老板的儿子整理完自己的情绪后，开始给客户们一一发送暂时停业道歉信。假设小杨料到某些事情会发生，于是他早已部署一台专门用来接收外部消息的电脑，ip为**20.20.20.21**,端口是**21212**，MessagePackage类的路径为**com.cake.pack**，接收外部消息的程序核心代码为：  
+```
+SyncCommunicator comm = new SyncCommunicator(21212, "com.cake.pack");
+comm.startServer(new OnPackageArrivedListener(){
+  
+  @Override
+  public void onPackageArrived(BasePackage p, BasePackage r) {
+    if(p instanceof MessagePackage) {
+      MessagePackage msgP = (MessagePackage)p;
+      MessageReplyPackage msgR = (MessageReplyPackage)r;
+      System.out.println(msgP.getMsg());
+      msgR.setMsg("消息已收到！");
+    }
+  }
+  
+  //忽略其他方法的实现...
+
+});
+```  
+由于小杨已经向社区公开了自己的ip和端口，这样，蛋糕店就能主动发消息给小杨了。 
+
+***
+* # 后记：关于Jiminal的一些默认行为  
+1. 在双方都使用Jiminal的情况下，如果发送方没有接收到回复包，则表示以下几种情况之一：  
+> 1. 发送方未发送成功，原因是包序列化时出错
+> 2. 接收方网络原因
+> 3. 接收方已接收到包，但包解析过程中出现错误
+> 4. 发送方网络原因  
+2. 发送方在发送完包的最后一个字节到收到回复包的第一个字节之间的时间如果大于超时时间（默认5秒），则会重新与接收方连接，并重新发包，直到成功或达到最大重试次数（默认3次）为止。  
+> **更多API请下载源代码后参考Javadoc**  
