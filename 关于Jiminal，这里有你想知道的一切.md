@@ -89,16 +89,36 @@ public class BasePackage {
 好了，不管你看没看懂，都无伤大雅，因为这并不影响你继续使用Jiminal。接下来，我们要做的事情，就是**继承BasePackage类，编写OrderPackage类**。  
 聪明的你也许已经猜到了，我们缺少的正是包正文部分！下面我们将在OrderPackage类描述包的正文部分：  
 > 根据实际情况，正文大概会有如下信息：
->1. 蛋糕品名
->2. 蛋糕重量
->3. 蛋糕上要写的文字
+>1. 蛋糕品种
+>2. 蛋糕重量（单位：克，最大：10,000g）
+>3. 蛋糕上要写的文字（最多10个字）
 >4. 是否需要送货上门服务
 >5. 是否需要发票
 >6. 制作日期  
 
 下面我们把订单信息协议化，设计出如下包正文结构：  
-信息名 | 字段名 | 数据类型 | 长度
-- | - | - 
-Harry Potter | Gryffindor| 90 
-Hermione Granger | Gryffindor | 100 
-Draco Malfoy | Slytherin | 90
+>1. type 枚举类型 长度1
+>2. weight 无符号整型 长度2
+>3. text 字符串 长度64
+>4. isDoorToDoor 布尔型 长度1/8
+>5. isNeedInvoice 布尔型 长度1/8
+>6. cookTime 日期时间 长度4  
+
+那么得到的OrderPackage类会是这个样子：  
+```
+/**
+ * 蛋糕订单类
+ */
+public class OrderPackage extends BasePackage{
+
+
+	private CakeType type;
+	private int weight;
+	private String text;
+	private boolean isDoorToDoor;
+	private boolean isNeedInvoice;
+	private DateTime cookTime;
+	
+	//忽略getters、setters...//
+}
+```
