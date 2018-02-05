@@ -38,12 +38,10 @@ OK，故事到此结束，虽然这听上去是一个悲伤的故事，但请不
 > 7. 结束标识：作为包的尾部  
 
 那么问题来了，如何编写订单包（OrderPackage）呢？很简单，既然Jiminal是Java的开源框架，那么一切都将从一个类开始 —— **BasePackage类**。  
-先来目睹一下BasePackage的五脏六腑吧，其实很简单：  
+先来目睹一下BasePackage的五脏六腑吧：  
 ```
 /**
  * 通讯协议包基类
- * 
- * @author 沫熊工作室 <a href="http://www.darhao.cc">www.darhao.cc</a>
  */
 public class BasePackage {
 
@@ -52,7 +50,7 @@ public class BasePackage {
 	 */
 	public byte length;
 	/**
-	 * 协议类型
+	 * 子协议号
 	 */
 	public String protocol = "";
 	/**
@@ -60,7 +58,7 @@ public class BasePackage {
 	 */
 	public Short serialNo;
 	/**
-	 * 错误校验码
+	 * CRC校验码
 	 */
 	public Short crc;
 	
@@ -76,3 +74,12 @@ public class BasePackage {
 	
 }
 ```
+好了，不管你看没看懂，都无伤大雅，因为这并不影响你继续使用Jiminal。接下来，我们要做的事情，就是**继承BasePackage类，编写OrderPackage类**。  
+聪明的你也许已经猜到了，我们缺少的正是包正文部分！下面我们将在OrderPackage类描述包的正文部分：  
+> 根据实际情况，正文大概会有如下信息：
+>1. 蛋糕品名
+>2. 蛋糕重量
+>3. 蛋糕上要写的文字
+>4. 是否需要送货上门服务
+>5. 是否需要发票
+>6. 制作日期
