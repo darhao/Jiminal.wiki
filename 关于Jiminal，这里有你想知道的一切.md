@@ -141,4 +141,46 @@ public enum CakeType{
 }
 ```  
 我知道你已经有一堆问题了：  
-* 
+* Protocol注解里面是啥？
+* Parse注解里面又是啥？
+* 各个属性的数据类型又是怎么决定的？  
+别急，下一章跟你解释...  
+
+***
+
+* # 正经话题：正文属性的注解和数据类型  
+**Protocol注解：**  
+>&emsp;&emsp;它的类型是一个byte, 用于存储这个包的子协议号，对应父类BasePackage的protocol属性。这个值可以随意设置，在蛋糕订单包中我们取"Order"的首字母的ASCII码0x79作为子协议号。  
+ 
+**Parse注解：**  
+话不多说，上代码：  
+```
+/**
+ * 用于注解Package的子类的属性
+ */
+@Retention(RUNTIME)
+@Target(FIELD)
+public @interface Parse{
+	
+	/**
+	 * 接收一个长度为2的数组<br>第一个元素为该字段对应数据包<b> 信息内容 </b>的第一个字节位置（从0算起）<br>
+	 * 第二个元素为该字段的字节长度<br>
+	 * PS：如果字段类型为布尔型，则第一个元素表示该布尔值对应数据包的<b> 信息内容 </b>字节位置（从0算起）<br>
+	 * 第二个元素为该值对应字节的bit位置（从0算起，第一位为最右边）
+	 */
+	int[] value();
+	
+	/**
+	 * 只对类型为int的字段有效，true表示为有符号，false为无符号，默认为false<br>
+	 * 注意：只对32位以下数值有效，32位以上会表现为有符号
+	 */
+	boolean sign() default false;
+	
+	
+	/**
+	 * 只对类型为String的字段有效，true表示为该字符串会用UTF-8码解析成文本，
+	 * <br>false表示该字符串将直接表示为一串十六进制的哈希字符串，默认为false<br>
+	 */
+	boolean utf8() default false;
+}
+```
