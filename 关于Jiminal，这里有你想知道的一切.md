@@ -259,4 +259,4 @@ comm.startServer(new OnPackageArrivedListener(){
 > 4. 发送方网络原因  
 2. 发送方在发送完包的最后一个字节到收到回复包的第一个字节之间的时间如果大于**超时时间**（默认5秒），则会**重新与接收方连接**，并重新发包，直到成功或达到**最大重试次数**（默认3次）为止。  
 > **更多API请下载源代码后参考Javadoc**  
-> **如果要直接使用请：[点击下载Jar包](https://github.com/darhao/Jiminal/releases/tag/1.0-Releases)  
+> **如果要直接使用请：[点击下载Jar包](https://github.com/darhao/Jiminal/releases/tag/1.0-Releases)  **
