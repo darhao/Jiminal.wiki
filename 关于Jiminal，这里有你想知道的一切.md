@@ -28,6 +28,7 @@ OK，故事到此结束，虽然这听上去是一个悲伤的故事，但你无
 **翻译一下就变成了：**
 1. 小杨发送了订单包OrderPackage
 2. 蛋糕店老板儿子发送了一个取消订单包CancelPackage  
+> **Jiminal规矩：包的类名必须以"Package"结尾**  
   
 
 ***
@@ -199,3 +200,13 @@ OK,我想你现在应该能知道OrderPackage为什么要那样编写了吧！�
 ***
 
 * # 让我们把订单寄给老板  
+在此之前，我们先来了解一个类 —— **Communicator**。我们通过这个类，可以与远程设备的socket进行连接，以及收发包。  
+这个类还有一些属性可以配置：  
+>1. 超时时间：setTimeout(int timeout) 默认5000ms
+>2. 最大重试次数：setMaxRetryTimes(int maxRetryTimes) 默认3次
+>3. 开始标识：setStartFlags(int b1, int b2) 默认0x80,0x80
+>4. 结束标识：setEndFlags(int b1, int b2) 默认0x0D,0x80A
+>5. 结束标识去语义标识：setEndValidFlags(int b1, int b2) 默认0xFF,0xFF
+>>所谓**结束标识去语义标识**，即是如果正文中出现结束标志位本身，则会用该去语义标志作为前缀，插入到那些存在正文中的结束标志位之前，起到**注释**作用，避免正文被截断  
+
+由于Communicator类是一个抽象类，所以必须使用它的两个子类 —— **AsyncCommnuicator 或 SyncCommunicator** 中的一个进行实例化。  
