@@ -85,7 +85,7 @@ public class BasePackage {
 
 ***
 
-* # 让我们先来定个蛋糕
+* # 让我们先来写个蛋糕订单
 好了，不管你看没看懂，都无伤大雅，因为这并不影响你继续使用Jiminal。接下来，我们要做的事情，就是**继承BasePackage类，编写OrderPackage类**。  
 聪明的你也许已经猜到了，我们缺少的正是包正文部分！下面我们将在OrderPackage类描述包的正文部分：  
 > 根据实际情况，正文大概会有如下信息：
@@ -185,7 +185,7 @@ public @interface Parse{
 	boolean utf8() default false;
 }
 ```  
-**协议支持的正文数据类型有7种**  
+**协议支持的正文数据类型有7种：**  
 >1. 有符号整型，长度1 ~ 4 (类型int + Parse注解sign为true)
 >2. 无符号整型，长度1 ~ 4 (类型int)
 >3. 哈希字符串，长度任意 (类型String)
@@ -194,3 +194,8 @@ public @interface Parse{
 >6. 日期时间型，长度4 (类型DateTime)
 >7. 枚举类型，长度1 ~ 4 (类型:枚举类名字)  
 
+OK,我想你现在应该能知道OrderPackage为什么要那样编写了吧！同理，我相信你也能照葫芦画瓢地写出CancelPackage！  
+
+***
+
+* # 让我们把订单寄给老板  
