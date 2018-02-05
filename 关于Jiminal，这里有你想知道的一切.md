@@ -131,7 +131,7 @@ public class OrderPackage extends BasePackage{
 	@Parse({68,4})
 	private DateTime cookTime;
 	
-	//忽略getters、setters...//
+	//忽略getters、setters 和 构造方法...//
 }
 
 /**
@@ -201,7 +201,7 @@ OK,我想你现在应该能知道OrderPackage为什么要那样编写了吧！�
 
 * # 让我们把订单寄给老板  
 在此之前，我们先来了解一个类 —— **Communicator**。我们通过这个类，可以与远程设备的socket进行连接，以及收发包。  
-这个类还有一些属性可以配置：  
+>这个类还有一些属性可以配置：  
 >1. 超时时间：setTimeout(int timeout) 默认5000ms
 >2. 最大重试次数：setMaxRetryTimes(int maxRetryTimes) 默认3次
 >3. 开始标识：setStartFlags(int b1, int b2) 默认0x80,0x80
@@ -210,3 +210,18 @@ OK,我想你现在应该能知道OrderPackage为什么要那样编写了吧！�
 >>所谓**结束标识去语义标识**，即是如果正文中出现结束标志位本身，则会用该去语义标志作为前缀，插入到那些存在正文中的结束标志位之前，起到**注释**作用，避免正文被截断  
 
 由于Communicator类是一个抽象类，所以必须使用它的两个子类 —— **AsyncCommnuicator 或 SyncCommunicator** 中的一个进行实例化。  
+>这两个子类的唯一区别就是：异步和同步的区别。异步的类会在操作完成时回调监听器，不会阻塞当前线程；同步的类会在操作完成时返回，在此之前会阻塞当前线程。  
+OK，现在假设蛋糕店IP地址是**20.20.20.20**，端口是**22222**，你之前写的OrderPackage等包放在了**com.cake.pack**路径中，那么我们来下个单吧：
+```
+SyncCommunicator comm = new SyncCommunicator("20.20.20.20", 22222, "com.cake.pack");
+comm.connect();
+OrderPackage order = new OrderPackage(CakeType.Cream, 4000, "生日快乐，小叶", true, true, new Date());
+OrderReplyPackage reply (OrderReplyPackage) comm.send(order);
+if(reply.isSucceed()){
+  System.out.println("下单成功");
+}else{
+  System.out.println("下单失败");
+}
+```  
+心细的你也许早已发现，此处多了一个类 —— **OrderReplyPackage**,这个类是OrderPackage的对应的回复包类，该类的成员变量不再赘述，简单地理解为只有一个结果，即是否下单成功。  
+> **Jiminal规矩：发送包与回复包必须同时定义，若发送包类名为XXXPackage，则回复包类名必须为XXXReplyPackage**  
