@@ -109,16 +109,36 @@ public class BasePackage {
 /**
  * 蛋糕订单类
  */
+@Protocol(0x79)
 public class OrderPackage extends BasePackage{
 
-
+	@Parse({0,1})
 	private CakeType type;
+
+	@Parse({1,2})
 	private int weight;
+
+	@Parse(value={3,64}, utf8=true)
 	private String text;
+
+	@Parse({67,0})
 	private boolean isDoorToDoor;
+
+	@Parse({67,1})
 	private boolean isNeedInvoice;
+
+	@Parse({68,4})
 	private DateTime cookTime;
 	
 	//忽略getters、setters...//
 }
-```
+
+/**
+ * 蛋糕品种枚举
+ */
+public enum CakeType{
+	Cream, Cheese, Sugar, Mousse
+}
+```  
+我知道你已经有一堆问题了：  
+* 
