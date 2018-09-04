@@ -84,3 +84,7 @@ Jiminal2.0使用了回调的设计模式进行开发。一共有两种回调对�
 ## 其他配置 ##
 在任何时候都可以修改Jiminal的一些其他配置，如发送包后最大等待回复包的时间，以及一些开始标志和结束标志等参数。只需要调用Jiminal.setSocketConfig()方法即可。
 
+
+> 获取Jiminal2.0  
+[https://github.com/darhao/Jiminal/releases](https://github.com/darhao/Jiminal/releases "发布页面")
+
