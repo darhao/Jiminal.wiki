@@ -47,7 +47,7 @@
 Jiminal2.0使用了回调的设计模式进行开发。一共有两种回调对象：
 
 - 客户端回调对象 JiminalCallback
-	- onConnect()：连接上服务器时回调
+	- onConnect():连接上服务器时回调
 - 服务器回调对象 JiminalServerCallback
 	- onCatchClient(Jiminal session):监听到客户端连接时回调，参数为连入的客户端实体  
 
